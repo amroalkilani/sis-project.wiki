@@ -1,25 +1,26 @@
 ## Delivered
 
-- Implemented the C++17 CLI for adding, listing, updating, and deleting students with libpqxx parameterized queries, transactions, validation, and logging.
-- Added PostgreSQL initialization, Docker networking and volume setup, readiness checks, and Bash start/stop/reset/status/push scripts. Docker Compose is not used.
+- Implemented the C++17 CRUD CLI with libpqxx parameterized queries, transactions, validation, and logging.
+- Added PostgreSQL initialization, private Docker networking, volume persistence, readiness checks, and Bash start/stop/reset/status/push scripts. Docker Compose is not used.
 - Added unit and PostgreSQL integration tests, GitHub Actions CI, and README/INSTALL/MANUAL documentation.
 - Published `amroalkilani/sis-project-app:v1.0` and `:latest` to Docker Hub.
-- Prepared the presentation PDF and a demo/Q&A outline.
+- Prepared and verified the seven-page presentation PDF and the demo/Q&A outline.
+- Created the Blackboard ZIP `240304139 - AMRO KHALID AL KILANI.zip` with source, docs, course requirements, and PDF; secrets and generated files are excluded.
 
 ## Verification
 
-- Native CMake configure/build and CTest pass.
-- Bash syntax and ShellCheck pass for all orchestration scripts.
+- Native CMake configure/build, CTest, Bash syntax, and ShellCheck pass.
 - Docker CRUD cycle passes against PostgreSQL.
-- `RUN_DB_TESTS=1` passes all 10 assertions, including duplicate rejection and CRUD persistence.
-- CI workflow is configured to run the same build, lint, and PostgreSQL checks; the latest GitHub Actions run is being verified on PR #8.
+- `RUN_DB_TESTS=1` passes all 10 assertions.
+- PR #8 checks passed and the feature branch has been merged into `develop`.
+- PR #13 (`develop` to `main`) is open. Its push CI passed; the pull-request CI check is still being verified.
+- GitHub Actions reports a non-blocking Node.js 20 deprecation warning for `actions/checkout@v4`.
 
 ## Remaining Wrap-up
 
-- Complete review and merge of PR #8 into `develop`, then open and merge `develop` into `main` through a PR.
-- Confirm GitHub Actions is green on the final branch.
-- Create the Blackboard archive as `240304139 - AMRO KHALID AL KILANI.zip` and upload it to Blackboard.
+- Merge PR #13 after its pull-request CI passes.
+- Upload the ZIP and presentation PDF to Blackboard.
 
 ## Technical Notes
 
-The Ubuntu 24.04 image provides libpqxx 7.8 while the local development environment provides 7.10. The repository uses a version-aware parameterized-query helper to preserve safe binding on both versions. PostgreSQL data persists in the `sis_pgdata` named volume; `reset.sh` deletes that volume and is destructive.
+The Ubuntu 24.04 image provides libpqxx 7.8 while local development provides 7.10. A version-aware query helper preserves parameter binding on both. PostgreSQL data persists in the `sis_pgdata` named volume; `reset.sh` permanently deletes it.
